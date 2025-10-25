@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5faff;
+    }
+
+    .contact-banner {
+      background-image: url('https://wallpapers.com/images/hd/blue-contact-us-button-16hluyhgxiu4l1dh.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      text-shadow: 1px 1px 3px #000;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      padding: 50px 30px;
+      max-width: 1200px;
+      margin: auto;
+      background-color: #ffffff;
+    }
+
+    .contact-box {
+      padding: 20px;
+      border-left: 4px solid #0077cc;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .contact-box:hover {
+      background-color: #eef6ff;
+    }
+
+    .contact-box h3 {
+      margin-top: 0;
+      color: #003366;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p, .contact-box li {
+      margin: 6px 0;
+      font-size: 0.95em;
+      color: #333;
+    }
+
+    .contact-box strong {
+      color: #000;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contact-banner">
+    Contact Us
+  </div>
+
+  <div class="contact-container">
+
+    <div class="contact-box">
+      <h3>🏥 Hospital Address</h3>
+      <p><strong>CityCare General Hospital</strong></p>
+      <p>123 Health Avenue,<br>Newtown, NY 10001, USA</p>
+    </div>
+
+    <div class="contact-box">
+      <h3>🕒 Visiting Hours</h3>
+      <ul>
+        <li>Monday – Saturday: 10:00 AM – 6:00 PM</li>
+        <li>Sunday & Holidays: Emergency visits only</li>
+      </ul>
+    </div>
+
+    <div class="contact-box" onclick="copyPhoneNumber(event)">
+      <h3>📞 Phone Numbers</h3>
+      <p><strong>Main Reception:</strong> <span class="copy-text">+1 (555) 123-4567</span></p>
+      <p><strong>Emergency (24/7):</strong> <span class="copy-text">+1 (555) 911-0000</span></p>
+      <p><strong>Appointments:</strong> <span class="copy-text">+1 (555) 321-7890</span></p>
+      <p><strong>Billing Inquiries:</strong> <span class="copy-text">+1 (555) 654-9876</span></p>
+    </div>
+
+    <div class="contact-box" onclick="copyEmail(event)">
+      <h3>📧 Email Addresses</h3>
+      <p><strong>General Inquiries:</strong> <span class="copy-text">info@citycarehospital.org</span></p>
+      <p><strong>Appointments:</strong> <span class="copy-text">appointments@citycarehospital.org</span></p>
+      <p><strong>Feedback/Complaints:</strong> <span class="copy-text">feedback@citycarehospital.org</span></p>
+    </div>
+
+  </div>
+
+  <script>
+    
+    window.onload = function () {
+      alert("Welcome to CIMS Hospital's Contact Page!");
+      console.log("Contact page loaded.");
+    };
+
+   
+    function copyPhoneNumber(event) {
+      const target = event.target.closest('.copy-text');
+      if (target) {
+        navigator.clipboard.writeText(target.textContent);
+        alert('Phone number copied: ' + target.textContent);
+      }
+    }
+
+    function copyEmail(event) {
+      const target = event.target.closest('.copy-text');
+      if (target) {
+        navigator.clipboard.writeText(target.textContent);
+        alert('Email address copied: ' + target.textContent);
+      }
+    }
+  </script>
+
+</body>
+</html>     

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #07bef6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .doctor-section {
+      max-width: 1000px;
+      margin: 40px auto;
+      background-color: #ddd;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    .filter {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .filter select {
+      padding: 8px 16px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .doctor {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      border-bottom: 1px solid #bbb;
+      padding-bottom: 30px;
+    }
+
+    .doctor img {
+      width: 250px;
+      height: auto;
+      border-radius: 8px;
+      margin-right: 30px;
+    }
+
+    .info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .info h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #222;
+    }
+
+    .info p {
+      margin: 5px 0;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="doctor-section">
+
+    <div class="filter">
+      <label for="dept">Filter by Department:</label>
+      <select id="dept" onchange="filterDoctors()">
+        <option value="all">All Departments</option>
+        <option value="Psychology">Psychology</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Radiology">Radiology</option>
+        <option value="Orthopedics">Orthopedics</option>
+      </select>
+    </div>
+
+    <div class="doctor" data-department="Psychology">
+      <img src="https://wesam-sakr.github.io/Therapist/images/doctor.jpg" alt="Dr. Psychology">
+      <div class="info">
+        <h3>SPECIALTY AREA: Psychology</h3>
+        <p><strong>ADDRESS:</strong><br>
+        Cooinda Psychology Clinic<br>Suite 9, Medical Centre<br>CIMS Hospital<br>12 Elsa Wilson Drive<br>BUDERIM QLD 4556</p>
+        <p><strong>BUSINESS PHONE NUMBER:</strong> <a href="tel:0754520636">07 5452 0636</a></p>
+        <p><strong>FAX:</strong> 07 5452 0678</p>
+        <p><strong>EMAIL:</strong> <a href="mailto:cooinda.psychology@uchealth.com.au">cooinda.psychology@uchealth.com.au</a></p>
+      </div>
+    </div>
+
+    <div class="doctor" data-department="Cardiology">
+      <img src="https://i.pinimg.com/736x/c5/a3/90/c5a3904b38eb241dd03dd30889599dc4.jpg" alt="Dr. Cardiology">
+      <div class="info">
+        <h3>SPECIALTY AREA: Cardiology</h3>
+        <p><strong>ADDRESS:</strong><br>
+        Cooinda Cardiology Clinic<br>Suite 9, Medical Centre<br>CIMS Hospital<br>12 Elsa Wilson Drive<br>BUDERIM QLD 4556</p>
+        <p><strong>BUSINESS PHONE NUMBER:</strong> <a href="tel:0754520636">07 5452 0636</a></p>
+        <p><strong>FAX:</strong> 07 5452 0678</p>
+        <p><strong>EMAIL:</strong> <a href="mailto:cooinda.cardiology@uchealth.com.au">cooinda.cardiology@uchealth.com.au</a></p>
+      </div>
+    </div>
+
+    <div class="doctor" data-department="Radiology">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.lkyxUEx-eeFpRpxLtIcARgHaHa?pid=Api&P=0&h=180" alt="Dr. Radiology">
+      <div class="info">
+        <h3>SPECIALTY AREA: Radiology</h3>
+        <p><strong>ADDRESS:</strong><br>
+        Cooinda Radiology Clinic<br>Suite 9, Medical Centre<br>CIMS Hospital<br>12 Elsa Wilson Drive<br>BUDERIM QLD 4556</p>
+        <p><strong>BUSINESS PHONE NUMBER:</strong> <a href="tel:0754520636">07 5452 0636</a></p>
+        <p><strong>FAX:</strong> 07 5452 0678</p>
+        <p><strong>EMAIL:</strong> <a href="mailto:cooinda.radiology@uchealth.com.au">cooinda.radiology@uchealth.com.au</a></p>
+      </div>
+    </div>
+
+    <div class="doctor" data-department="Orthopedics">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.8PrTQL8_ROL1b4hV4GY8RAHaHa?pid=Api&P=0&h=180" alt="Dr. Orthopedics">
+      <div class="info">
+        <h3>SPECIALTY AREA: Orthopedics</h3>
+        <p><strong>ADDRESS:</strong><br>
+        Cooinda Orthopedics Clinic<br>Suite 9, Medical Centre<br>CIMS Hospital<br>12 Elsa Wilson Drive<br>BUDERIM QLD 4556</p>
+        <p><strong>BUSINESS PHONE NUMBER:</strong> <a href="tel:0754520636">07 5452 0636</a></p>
+        <p><strong>FAX:</strong> 07 5452 0678</p>
+        <p><strong>EMAIL:</strong> <a href="mailto:cooinda.orthopedics@uchealth.com.au">cooinda.orthopedics@uchealth.com.au</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function filterDoctors() 
+    {
+      const selected = document.getElementById("dept").value;
+      const doctors = document.querySelectorAll(".doctor");
+
+      doctors.forEach(doctor => {
+        const dept = doctor.getAttribute("data-department");
+        if (selected === "all" || selected === dept) {
+          doctor.style.display = "flex";
+        } else {
+          doctor.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

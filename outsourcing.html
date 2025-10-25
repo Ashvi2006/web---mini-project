@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Outsourcing</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+    }
+
+    .outsourcing-section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .outsourcing-image {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .outsourcing-image img {
+      width: 100%;
+      max-width: 500px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .outsourcing-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .column {
+      flex: 1 1 300px;
+    }
+
+    .column h3 {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .column ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .column ul li {
+      margin-bottom: 6px;
+    }
+
+    .highlight {
+      background-color: #fff8c4;
+      border: 1px solid #f0c000;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .btn-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .btn-container button {
+      padding: 10px 20px;
+      background-color: #0072ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-container button:hover {
+      background-color: #0059c1;
+    }
+
+    @media screen and (max-width: 768px) {
+      .outsourcing-image {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .outsourcing-image img {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .outsourcing-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body onload="welcomeMessage()">
+
+  <section class="outsourcing-section">
+
+    
+    <div class="btn-container">
+      <button onclick="highlightBenefits()">Highlight Benefits</button>
+    </div>
+
+    
+    <div class="outsourcing-image">
+      <img src="https://irtech.com.vn/wp-content/uploads/2022/02/offshore_outsourcing_24f91800354d4fa38296da918b1965e1.jpg" alt="Outsourcing 1">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.V4Fb3MXWBP1s-uNNsU7y4wHaDd?pid=Api&P=0&h=180" alt="Outsourcing 2">
+    </div>
+
+    
+    <div class="outsourcing-content">
+      
+      <div class="column">
+        <h3>Clinical Services (Less Common but Growing)</h3>
+        <ul>
+          <li>Laboratory services</li>
+          <li>Radiology (e.g., teleradiology)</li>
+          <li>Pharmacy services (e.g., pharmacy benefit management)</li>
+          <li>Telemedicine</li>
+        </ul>
+      </div>
+
+      <div class="column" id="benefits-column">
+        <h3>Benefits of Hospital Outsourcing</h3>
+        <ul>
+          <li>Cost savings (labor, equipment, infrastructure)</li>
+          <li>Access to specialized expertise</li>
+          <li>Improved efficiency and performance</li>
+          <li>Allows hospital staff to focus on patient care</li>
+          <li>Scalability during high-demand periods (e.g., pandemics)</li>
+        </ul>
+      </div>
+
+      <div class="column">
+        <h3>Non-Clinical Services</h3>
+        <ul>
+          <li>Housekeeping and Janitorial Services</li>
+          <li>Cafeteria and Food Services</li>
+          <li>Laundry Services</li>
+          <li>Security</li>
+          <li>Facilities Management</li>
+        </ul>
+      </div>
+
+      <div class="column">
+        <h3>Administrative Services</h3>
+        <ul>
+          <li>Medical transcription</li>
+          <li>Billing and coding</li>
+          <li>Claims processing</li>
+          <li>IT help desk support</li>
+        </ul>
+      </div>
+
+      <div class="column">
+        <h3>Technical Support Services</h3>
+        <ul>
+          <li>Electronic Health Record (EHR) maintenance</li>
+          <li>Remote software updates</li>
+          <li>Tech infrastructure monitoring</li>
+          <li>Cybersecurity solutions</li>
+        </ul>
+      </div>
+
+      <div class="column">
+        <h3>Logistics & Supply Chain</h3>
+        <ul>
+          <li>Medical equipment supply</li>
+          <li>Inventory management</li>
+          <li>Waste disposal services</li>
+          <li>Procurement support</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    function welcomeMessage() {
+      alert("Welcome to the Hospital Outsourcing Section!");
+    }
+
+    function highlightBenefits() {
+      const column = document.getElementById("benefits-column");
+      column.classList.toggle("highlight");
+    }
+  </script>
+
+</body>
+</html>       

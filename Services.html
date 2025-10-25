@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Services</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f9ff;
+    }
+
+    .services-section {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .services-section h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #003366;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-icon {
+      font-size: 40px;
+      color: #0077cc;
+      margin-bottom: 15px;
+    }
+
+    .service-title {
+      font-size: 1.25em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #003366;
+    }
+
+    .service-desc {
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    @media (max-width: 600px) {
+      .services-section h2 {
+        font-size: 1.8em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="services-section">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+
+      <div class="service-card" onclick="showMessage('Online Appointment')">
+        <div class="service-icon">🩺</div>
+        <div class="service-title">Online Appointment</div>
+        <div class="service-desc">Book appointments online with ease and flexibility.</div>
+      </div>
+
+      <div class="service-card" onclick="showMessage('Doctor Finder')">
+        <div class="service-icon">👨‍⚕️</div>
+        <div class="service-title">Doctor Finder</div>
+        <div class="service-desc">Search for experienced doctors in your area of need.</div>
+      </div>
+
+      <div class="service-card" onclick="showMessage('Telemedicine')">
+        <div class="service-icon">💻</div>
+        <div class="service-title">Telemedicine</div>
+        <div class="service-desc">Consult with specialists from home using video calls.</div>
+      </div>
+
+      <div class="service-card" onclick="showMessage('24/7 Emergency')">
+        <div class="service-icon">🚑</div>
+        <div class="service-title">24/7 Emergency</div>
+        <div class="service-desc">Emergency care and ambulance services available round-the-clock.</div>
+      </div>
+
+      <div class="service-card" onclick="showMessage('Health Checkups')">
+        <div class="service-icon">📋</div>
+        <div class="service-title">Health Checkups</div>
+        <div class="service-desc">Comprehensive health packages for preventive care.</div>
+      </div>
+
+      <div class="service-card" onclick="showMessage('Diagnostic Lab')">
+        <div class="service-icon">🧪</div>
+        <div class="service-title">Diagnostic Lab</div>
+        <div class="service-desc">Accurate and fast lab test services using modern equipment.</div>
+      </div>
+
+      <div class="service-card" onclick="showMessage('Inpatient Services')">
+        <div class="service-icon">🏥</div>
+        <div class="service-title">Inpatient Services</div>
+        <div class="service-desc">Comfortable patient rooms with 24/7 nursing and care.</div>
+      </div>
+
+      <div class="service-card" onclick="showMessage('Support Hotline')">
+        <div class="service-icon">📞</div>
+        <div class="service-title">Support Hotline</div>
+        <div class="service-desc">Call center support to assist with any hospital queries.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    function showMessage(serviceName) {
+      alert("You clicked: " + serviceName);
+    }
+  </script>
+
+</body>
+</html>

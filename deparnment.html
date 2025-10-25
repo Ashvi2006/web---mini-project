@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Departments</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      background-color: #0c9df8;
+      color: white;
+      padding: 20px;
+    }
+
+    .departments {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      background-color: white;
+    }
+
+    .department {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .department img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .department:hover img {
+      transform: scale(1.05);
+    }
+
+    .department h3 {
+      margin-top: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    footer {
+      background-color: #0c9df8;
+      text-align: center;
+      color: white;
+      padding: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hospital Departments</h1>
+  </header>
+
+  <section class="departments">
+    <div class="department">
+      <img src="https://i.pinimg.com/originals/81/ab/14/81ab14a2fed16477924777c3f390e143.jpg" alt="Reception Area">
+      <h3>Reception Area</h3>
+    </div>
+    <div class="department">
+      <img src="https://p.turbosquid.com/ts-thumb/M4/HWAiKb/WH/hospitalopdcam01_01/jpg/1676482643/1920x1080/fit_q87/567c1369df7925813989601fc92f1779ec02a6fc/hospitalopdcam01_01.jpg" alt="Outpatient Department">
+      <h3>Outpatient Department</h3>
+    </div>
+    <div class="department">
+      <img src="https://dam.northwell.edu/m/1d21ea681dbfa910/Drupal-web_HH07.jpg" alt="Emergency Department">
+      <h3>Emergency Department</h3>
+    </div>
+    <div class="department">
+      <img src="https://www.charakdiagnostic.com/images/radiology-department.jpg" alt="Radiology Department">
+      <h3>Radiology Department</h3>
+    </div>
+    <div class="department">
+      <img src="https://www.med.nagoya-u.ac.jp/hospital_en/departments/file/author9edd2/2021/images/yakuzaibu3.jpg" alt="Pharmacy Department">
+      <h3>Pharmacy Department</h3>
+    </div>
+    <div class="department">
+      <img src="https://www2.cooperhealth.org/sites/default/files/neurosuite_web.jpg" alt="Neurology Department">
+      <h3>Neurology Department</h3>
+    </div>
+    <div class="department">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.erLH6BdHNJ93ZVbb_Yiv1wHaE6?pid=Api&P=0&h=180" alt="Cardiology Department">
+      <h3>Cardiology Department</h3>
+    </div>
+    <div class="department">
+      <img src="https://gleneagles.hk/images/53_Orthopaedic-Surgery-Clinic_7207a.jpg" alt="Orthopedics Department">
+      <h3>Orthopedics Department</h3>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Hospital Name. All rights reserved.
+  </footer>
+  
+  <script>
+    const departments = document.querySelectorAll('.department');
+
+    departments.forEach(function(dept) {
+      dept.addEventListener('click', function() {
+        const name = dept.querySelector('h3').textContent;
+        alert("You clicked on the " + name);
+      });
+    });
+  </script>
+
+</body>
+</html>       

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CIMS Hospital Homepage</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f8ff;
+      color: #003c4d;
+      position: relative;
+    }
+
+    header {
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      padding: 25px;
+      text-align: center;
+      font-size: 36px;
+      color: white;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    nav {
+      background-color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      padding: 14px 20px;
+      text-decoration: none;
+      color: #0072ff;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color:  #005fa3 ;
+      border-bottom: 2px solid #00c6ff;
+    }
+
+    .banner {
+      background: url('https://wvumedicine.org/braxton/wp-content/uploads/sites/40/2019/01/AdobeStock_188491894.jpeg') no-repeat center;
+      background-size: cover;
+      height: 450px;
+      position: relative;
+    }
+
+    .banner-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .banner-content h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #0072ff;
+    }
+
+    .banner-content strong {
+      display: block;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .banner-content p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    footer {
+      background-color: #003c4d;
+      color: #e0f7fa;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #81d4fa;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #0072ff;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 768px) {
+      .banner-content {
+        padding: 20px;
+        width: 90%;
+      }
+
+      header {
+        font-size: 28px;
+      }
+
+      nav a {
+        padding: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    CIMS HOSPITAL
+  </header>
+
+  <nav>
+    <a href="about.html">About Us</a>
+    <a href="deparnment.html">Departments</a>
+    <a href="Docter details.html">Doctors</a>
+    <a href="appoinment.html">Appointments</a>
+    <a href="Services.html">Services</a>
+    <a href="Contact.html">Contact</a>
+    <a href="home services.html">Home Care</a>
+    <a href="outsourcing.html">Outsourcing</a>
+    <a href="login page.html">Login</a>
+  </nav>
+
+  <div class="banner">
+    <div class="banner-content">
+      <h2>Welcome to CIMS Hospital</h2>
+      <strong>Compassion. Excellence. Dedication.</strong>
+      <p>
+        We’re committed to your care. From daily checkups to advanced surgery and emergency services, 
+        CIMS is your partner in health and healing. Our expert team delivers quality care that’s close to home.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 CIMS Hospital | All rights reserved</p>
+    <p>
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms</a> |
+      <a href="#">Support</a>
+    </p>
+  </footer>
+
+  <button id="backToTop">Back to Top</button>
+
+  <script>
+    
+    window.onload = function() {
+      alert("Welcome to CIMS Hospital!");
+    };
+
+    const navLinks = document.querySelectorAll("nav a");
+    navLinks.forEach(link => {
+      link.addEventListener("click", function(e) {
+        const proceed = confirm("Do you want to continue to " + this.textContent + "?");
+        if (!proceed) {
+          e.preventDefault();
+        }
+      });
+    });
+
+    
+    const backToTopBtn = document.getElementById("backToTop");
+
+    window.onscroll = function() {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        backToTopBtn.style.display = "block";
+      } else {
+        backToTopBtn.style.display = "none";
+      }
+    };
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+

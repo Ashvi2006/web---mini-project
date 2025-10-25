@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background-color: #e6f2f8;
+    }
+
+    .login-container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .login-box {
+      background-color: #fff;
+      border-radius: 50px 0 0 50px;
+      width: 40%;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-box h2 {
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .login-box input {
+      width: 80%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #999;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .login-box .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 80%;
+    }
+
+    .login-box button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007BFF;
+      color: white;
+      cursor: pointer;
+    }
+
+    .login-box a {
+      font-size: 14px;
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    .image-section {
+      width: 60%;
+      background: url('https://wallpapercave.com/wp/wp4390828.jpg') no-repeat center center;
+      background-size: cover;
+    }
+
+    @media screen and (max-width: 768px) {
+      .login-container {
+        flex-direction: column;
+      }
+
+      .login-box, .image-section {
+        width: 100%;
+        border-radius: 0;
+      }
+
+      .login-box {
+        border-radius: 0 0 50px 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-box">
+      <h2>SIGN IN</h2>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <div class="actions">
+        <button onclick="login()">Login</button>
+        <a href="#">Forgot password?</a>
+      </div>
+    </div>
+    <div class="image-section"></div>
+  </div>
+
+  <script>
+    function login() 
+    {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (username === '' || password === '') 
+      {
+        alert('Please enter both username and password.');
+      } else 
+      {
+        if (username === 'admin' && password === 'admin123') 
+        {
+          alert('Login successful!');
+        } 
+        else
+        {
+          alert('Invalid username or password.');
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+

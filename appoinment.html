@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Your Appointment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      float: left;
+      margin-right: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      text-align: center;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #999;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .row > div {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .submit-btn {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .submit-btn button {
+      padding: 10px 30px;
+      font-size: 16px;
+      background: #0073e6;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .submit-btn button:hover {
+      background: #005bb5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.60n8nsHLAocMajTusJYz7QHaHa?pid=Api&P=0&h=180" alt="Logo" width="80" class="logo">
+    <h1>Book Your Appointment</h1>
+
+    <p class="intro"><strong>Short Intro Text :</strong><br>
+      "Schedule your visit with our experienced doctors. Fill in the details below and we will confirm your appointment soon."
+    </p>
+
+    <form id="appointmentForm">
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" required>
+
+      <div class="row">
+        <div>
+          <label for="contact">Contact Number:</label>
+          <input type="tel" id="contact" name="contact" required>
+        </div>
+        <div>
+          <label for="email">Email (optional):</label>
+          <input type="email" id="email" name="email">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="date">Date of Appointment:</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+        <div>
+          <label for="doctor">Doctor (optional):</label>
+          <input type="text" id="doctor" name="doctor">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="department">Department:</label>
+          <input type="text" id="department" name="department">
+        </div>
+        <div>
+          <label for="time">Preferred Time Slot:</label>
+          <input type="time" id="time" name="time" required>
+        </div>
+      </div>
+
+      <label for="reason">Reason for Visit:</label>
+      <input type="text" id="reason" name="reason">
+
+      <label for="notes">Additional Notes:</label>
+      <textarea id="notes" name="notes" rows="4"></textarea>
+
+      <div class="submit-btn">
+        <button type="submit">Submit Appointment</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+      event.preventDefault(); 
+
+      const name = document.getElementById('fullname').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+
+
+      const phonePattern = /^[0-9]{10}$/;
+
+      if (!name || !contact || !date || !time) 
+      {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      if (!phonePattern.test(contact)) 
+      {
+        alert('Please enter a valid 10-digit contact number.');
+        return;
+      }
+
+     
+      alert('Thank you! Your appointment has been submitted.');
+
+      
+      document.getElementById('appointmentForm').reset();
+    });
+  </script>
+
+</body>
+</html>       
+
